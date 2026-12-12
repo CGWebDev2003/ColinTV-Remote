@@ -1,0 +1,138 @@
+.screen {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  width: var(--size-content);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: max(var(--space-3), env(safe-area-inset-top)) var(--space-4) max(var(--space-6), env(safe-area-inset-bottom));
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: var(--space-px) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  font-size: var(--text-sm);
+}
+
+.banner[data-status="offline"] {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.bannerIcon {
+  color: var(--color-danger);
+}
+
+.bannerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.side {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Umschalter Tasten / Ziffern / Sender: bleibt beim Scrollen der Senderliste oben */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: var(--space-px) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-md);
+}
+
+.tab {
+  min-height: var(--size-touch);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.tab:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.tab:active {
+  background: var(--color-surface-3);
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.panel {
+  display: none;
+  min-width: 0;
+}
+
+.active {
+  display: block;
+}
+
+@media (--bp-md) {
+  .screen {
+    gap: var(--space-6);
+    padding-inline: var(--space-6);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  /* Linke Spalte bleibt stehen, rechts scrollt die Senderliste */
+  .side {
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .tabs {
+    position: static;
+    box-shadow: none;
+  }
+
+  .tab[data-tab="channels"] {
+    display: none;
+  }
+
+  .wideFallback,
+  .channelsPanel {
+    display: block;
+  }
+}
+
+@media (--bp-lg) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    gap: var(--space-12);
+  }
+}
