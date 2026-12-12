@@ -1,0 +1,13 @@
+.splash {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--space-8);
+  min-height: 100dvh;
+  padding: var(--space-6);
+}
+
+.wordmark {
+  width: var(--size-wordmark-lg);
+  height: auto;
+}

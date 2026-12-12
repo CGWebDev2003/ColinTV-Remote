@@ -1,0 +1,70 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: var(--size-narrow);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: max(var(--space-4), env(safe-area-inset-top)) var(--space-4) max(var(--space-6), env(safe-area-inset-bottom));
+}
+
+.main {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.symbol {
+  display: grid;
+  place-items: center;
+  width: var(--size-key-lg);
+  height: var(--size-key-lg);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+}
+
+.symbol[data-tone="problem"] {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.title {
+  font-size: var(--text-2xl);
+}
+
+.text {
+  max-width: 100%;
+  color: var(--color-text-muted);
+}
+
+.hints {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-4);
+  border: var(--space-px) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-1);
+  font-size: var(--text-sm);
+  text-align: start;
+}
+
+.hint {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.hintIcon {
+  margin-top: var(--space-0-5);
+  color: var(--color-accent-2);
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-2);
+}

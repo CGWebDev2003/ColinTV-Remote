@@ -1,0 +1,116 @@
+.pad {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+}
+
+.functions,
+.toggles {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.functions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.toggles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* Wippe für Lautstärke und Programm */
+.rocker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: var(--space-px) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-1);
+}
+
+.rockerLabel {
+  padding: var(--space-1) 0;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+/* Steuerkreuz: 3 × 3 Raster im Kreis */
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, var(--size-key));
+  grid-template-rows: repeat(3, var(--size-key));
+  grid-template-areas:
+    ". up ."
+    "left center right"
+    ". down .";
+  padding: var(--space-1);
+  border: var(--space-px) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-1);
+}
+
+.up,
+.down,
+.left,
+.right,
+.center {
+  display: grid;
+  place-items: center;
+}
+
+.up {
+  grid-area: up;
+}
+
+.down {
+  grid-area: down;
+}
+
+.left {
+  grid-area: left;
+}
+
+.right {
+  grid-area: right;
+}
+
+.center {
+  grid-area: center;
+}
+
+@media (--bp-sm) {
+  .pad {
+    gap: var(--space-6);
+  }
+
+  .main {
+    gap: var(--space-6);
+  }
+}
+
+/* Zwei Spalten: links ist es wieder schmal */
+@media (--bp-md) {
+  .main {
+    gap: var(--space-3);
+  }
+}
+
+@media (--bp-lg) {
+  .main {
+    gap: var(--space-6);
+  }
+}
